@@ -13,6 +13,10 @@ def resume_workflow(graph, approve: bool, config):
 
 def _print_new_messages(messages):
     msgs = messages
-    i = max(k for k, m in enumerate(msgs) if isinstance(m, HumanMessage))
-    for m in msgs[i:]:
-        m.pretty_print()
+    try:
+        i = max(k for k, m in enumerate(msgs) if isinstance(m, HumanMessage))
+        for m in msgs[i:]:
+            m.pretty_print()
+    except ValueError:
+        for m in msgs:
+            m.pretty_print()
